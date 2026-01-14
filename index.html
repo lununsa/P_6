@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flexible visual systems</title>
+  <link rel="stylesheet" href="https://use.typekit.net/ueu5omb.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: white;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr; 
+    }
+
+    @media (min-width: 1024px) {
+      .layout {
+        grid-template-columns: 1fr 1fr;
+        height: 100vh;
+        overflow: hidden;
+      }
+    }
+
+    /* BLOQUE IZQUIERDO (AZUL) */
+    .left {
+      display: grid;
+      grid-template-rows: 1fr 1fr 1fr;
+      background: blue;
+      color: white;
+      font-family: "helvetica-neue-lt-pro", sans-serif;
+      font-weight: 400;
+      padding: 40px; 
+      min-height: 100vh;
+      font-size: 8vw; 
+      line-height: 1.1;
+    }
+
+    @media (min-width: 1024px) {
+      .left {
+        font-size: 2em;
+        min-height: auto;
+        padding: 20px; 
+      }
+    }
+
+    .left-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* FILA CENTRAL: Una sola columna */
+    .left-row.second-row {
+      grid-template-columns: 1fr;
+    }
+
+    .left-row.second-row .col1 {
+      display: flex;
+      align-items: flex-end;
+      height: 100%;
+      padding: 0 0 100px 0; 
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 1024px) {
+      .left-row.second-row .col1 {
+        padding: 0 0 50px 0;
+      }
+    }
+
+    /* BLOQUE DERECHO (COMPOSICIÓN VERDE) */
+    .right {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      grid-template-rows: 11.1% 11.1% 22.2% 11.1% 11.1% 22.2% 11.1%;
+      background: white;
+      min-height: 100vh;
+    }
+
+    .right div {
+      background: greenyellow;
+    }
+    .block1 { grid-area: 1 / 2 / 2 / 4; }
+    .block2 { grid-area: 1 / 6 / 2 / 8; }
+    .block3 { grid-area: 1 / 10 / 2 / 12; }
+    .block4 { grid-area: 1 / 14 / 2 / 16; }
+    .block5 { grid-area: 2 / 3 / 3 / 7; }
+    .block6 { grid-area: 2 / 11 / 3 / 15; }
+    .block7 { grid-area: 3 / 1 / 4 / 3; }
+    .block8 { grid-area: 3 / 7 / 4 / 11; }
+    .block9 { grid-area: 3 / 15 / 4 / 17; }
+    .block10 { grid-area: 4 / 3 / 5 / 7; }
+    .block11 { grid-area: 4 / 11 / 5 / 15; }
+    .block12 { grid-area: 5 / 5 / 6 / 13; }
+    .block13 { grid-area: 6 / 1 / 7 / 5; }
+    .block14 { grid-area: 6 / 13 / 7 / 17; }
+    .block15 { grid-area: 7 / 5 / 8 / 13; }
+
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <div class="left">
+      <div class="left-row first-row">
+        <div class="col1">ML</div>
+        <div class="col2">TPN</div>
+      </div>
+
+      <div class="left-row second-row">
+        <div class="col1">FLEXIBLE SYSTEMS</div>
+      </div>
+
+      <div class="left-row third-row">
+        <div class="col1">HH BCN</div>
+        <div class="col2">WWW<br>.FLEXIBLE<br>VISUAL<br>SYSTEM<br>.INFO</div>
+      </div>
+    </div>
+    
+    <div class="right">
+      <div class="block1"></div><div class="block2"></div><div class="block3"></div>
+      <div class="block4"></div><div class="block5"></div><div class="block6"></div>
+      <div class="block7"></div><div class="block8"></div><div class="block9"></div>
+      <div class="block10"></div><div class="block11"></div><div class="block12"></div>
+      <div class="block13"></div><div class="block14"></div><div class="block15"></div>
+    </div>
+  </div>
+
+</body>
+</html>
